@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { AlarmClockCheck, CheckCircle2, Pill } from 'lucide-react';
@@ -13,6 +13,12 @@ interface SmartPillboxProps {
 }
 
 export function SmartPillbox({ nextPrescription, onTakePill }: SmartPillboxProps) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  
   const handleTakePill = () => {
     if (nextPrescription) {
       onTakePill(nextPrescription.id);
@@ -37,9 +43,11 @@ export function SmartPillbox({ nextPrescription, onTakePill }: SmartPillboxProps
             <div className='mt-2'>
               <h3 className="text-xl font-bold">{nextPrescription.medication}</h3>
               <p className="text-muted-foreground">{nextPrescription.dosage}</p>
-              <p className="font-semibold text-primary">
-                Due {formatDistanceToNow(nextPrescription.nextDueTime, { addSuffix: true })}
-              </p>
+              {mounted && (
+                <p className="font-semibold text-primary">
+                  Due {formatDistanceToNow(nextPrescription.nextDueTime, { addSuffix: true })}
+                </p>
+              )}
             </div>
             <Button size="lg" className="w-full mt-4" onClick={handleTakePill}>
               <AlarmClockCheck className="mr-2 h-5 w-5" />
