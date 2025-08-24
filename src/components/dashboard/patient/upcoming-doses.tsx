@@ -3,6 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import type { Prescription } from '@/lib/types';
 import { format } from 'date-fns';
+import { useEffect, useState } from 'react';
 
 interface UpcomingDosesProps {
   prescriptions: Prescription[];
@@ -10,6 +11,12 @@ interface UpcomingDosesProps {
 
 export function UpcomingDoses({ prescriptions }: UpcomingDosesProps) {
   const sortedPrescriptions = [...prescriptions].sort((a, b) => a.nextDueTime.getTime() - b.nextDueTime.getTime());
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
 
   return (
     <Card>
@@ -29,8 +36,17 @@ export function UpcomingDoses({ prescriptions }: UpcomingDosesProps) {
                 <p className="text-sm text-muted-foreground">{p.dosage}</p>
               </div>
               <div className="text-right">
-                 <p className="font-semibold">{format(p.nextDueTime, 'h:mm a')}</p>
-                 <p className="text-sm text-muted-foreground">{format(p.nextDueTime, 'MMM d')}</p>
+                 {mounted ? (
+                  <>
+                    <p className="font-semibold">{format(p.nextDueTime, 'h:mm a')}</p>
+                    <p className="text-sm text-muted-foreground">{format(p.nextDueTime, 'MMM d')}</p>
+                  </>
+                 ) : (
+                  <>
+                    <p className="font-semibold">--:-- --</p>
+                    <p className="text-sm text-muted-foreground">--- -</p>
+                  </>
+                 )}
               </div>
             </li>
           ))}
