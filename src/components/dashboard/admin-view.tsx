@@ -1,5 +1,5 @@
 'use client';
-import { BarChart, Users, Percent, TrendingDown } from 'lucide-react';
+import { BarChart, Users, Percent, TrendingDown, CartesianGrid } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { Bar, BarChart as RechartsBarChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
@@ -96,9 +96,8 @@ export function AdminView() {
             <ChartContainer config={chartConfig} className="h-[300px] w-full">
               <ResponsiveContainer width="100%" height={300}>
                 <RechartsBarChart data={chartData} accessibilityLayer>
-                  <CartesianGrid vertical={false} />
-                  <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} />
                   <YAxis tickLine={false} axisLine={false} unit="%" />
+                  <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} />
                   <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
                   <Bar dataKey="adherence" fill="var(--color-adherence)" radius={4} />
                 </RechartsBarChart>
